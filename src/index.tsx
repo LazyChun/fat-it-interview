@@ -7,6 +7,7 @@
  *   - 工作台按 sdk.router 渲染总览或题目
  * 题库、算法演示、React 渲染、Vue 渲染、JavaScript 和 Python 都在浏览器或宿主里运行。
  * Java 卡片把源码交给插件后端，用本机 JDK 编译运行。
+ * Go 卡片同样交给插件后端，用本机 Go 编译运行。
  */
 import React from "react";
 import type { Disposable, FatNotesPluginSDK } from "fat-notes-sdk";
@@ -27,6 +28,9 @@ import { DEFAULT_PY_PLAY, DEFAULT_PY_SOURCE } from "./blocks/pyPlay/defaultSourc
 import JavaPlayBlock from "./blocks/javaPlay/JavaPlayBlock";
 import JavaPlayDisplay from "./blocks/javaPlay/JavaPlayDisplay";
 import { DEFAULT_JAVA_PLAY, DEFAULT_JAVA_SOURCE } from "./blocks/javaPlay/defaultSource";
+import GoPlayBlock from "./blocks/goPlay/GoPlayBlock";
+import GoPlayDisplay from "./blocks/goPlay/GoPlayDisplay";
+import { DEFAULT_GO_PLAY, DEFAULT_GO_SOURCE } from "./blocks/goPlay/defaultSource";
 import { CATEGORIES, CATEGORY_TREE, getCategory } from "./data/categories";
 import { QUESTIONS, getQuestion, topicOf } from "./data/questions";
 import {
@@ -35,6 +39,7 @@ import {
   ALGO_BLOCK_ICON,
   DAILY_BLOCK_ICON,
   IT_INTERVIEW_BLOCK_CATEGORY,
+  GO_PLAY_BLOCK_ICON,
   JAVA_PLAY_BLOCK_ICON,
   JS_PLAY_BLOCK_ICON,
   PY_PLAY_BLOCK_ICON,
@@ -172,7 +177,7 @@ export async function activate(sdk: FatNotesPluginSDK): Promise<void> {
           React.createElement(
             "p",
             null,
-            `内置 ${QUESTIONS.length} 道题，分为 ${CATEGORIES.map((item) => item.title).join("、")}。算法题带逐步演示。题目里的 JavaScript 可以换成执行块：能改、能运行，保存后写在本机，历史里可以恢复或删除。菜单设置里可以改代码示例的展示类型，以及执行块的样式和控制台位置。选成执行块后，能运行的代码会直接打开执行块。仪表盘可以添加「React」「Vue」「JavaScript」「Python」或「Java」卡片。JavaScript 卡片可以运行代码，并 import lodash。Python 卡片和代码卡片一样，在本机直接运行。Java 卡片用本机 JDK 编译运行。`,
+            `内置 ${QUESTIONS.length} 道题，分为 ${CATEGORIES.map((item) => item.title).join("、")}。算法题带逐步演示。题目里的 JavaScript 可以换成执行块：能改、能运行，保存后写在本机，历史里可以恢复或删除。菜单设置里可以改代码示例的展示类型，以及执行块的样式和控制台位置。选成执行块后，能运行的代码会直接打开执行块。仪表盘可以添加「React」「Vue」「JavaScript」「Python」「Java」或「Go」卡片。JavaScript 卡片可以运行代码，并 import lodash。Python 卡片和代码卡片一样，在本机直接运行。Java 卡片用本机 JDK 编译运行。Go 卡片用本机 Go 编译运行。`,
           ),
           React.createElement(
             "p",
@@ -689,6 +694,89 @@ export async function activate(sdk: FatNotesPluginSDK): Promise<void> {
       id: "fat-it-interview.java.display",
       blockType: "fat-it-interview.java",
       render: () => React.createElement(JavaPlayDisplay, { sdk }),
+    }),
+  );
+
+  safeRegister("block:go", () =>
+    sdk.contributions.registerBlockType({
+      type: "fat-it-interview.go",
+      title: "Go",
+      iconUrl: GO_PLAY_BLOCK_ICON,
+      category: IT_INTERVIEW_BLOCK_CATEGORY,
+      index: 27,
+      defaultSize: { w: 16, h: 48, minW: 8, minH: 16 },
+      defaultOptions: {
+        goPlay: DEFAULT_GO_PLAY,
+      },
+      defaultCommonOptions: {
+        padding: { all: 0 },
+      },
+      dataConfig: false,
+      configDoc: {
+        type: "fat-it-interview.go",
+        title: "Go",
+        summary:
+          "代码和控制台。用户编写 Go，运行后由本机 Go 编译执行。fmt.Println 显示在控制台。不使用数据查询。",
+        category: IT_INTERVIEW_BLOCK_CATEGORY,
+        keywords: ["Go", "Golang", "代码", "运行", "面试"],
+        layout: { w: 16, h: 48, description: "网格单位。画布 24 列，行高 8px。" },
+        sections: [
+          {
+            key: "options",
+            description: "代码和展示选项都在 goPlay。运行需要本机已安装 Go。",
+            fields: [
+              {
+                path: "goPlay.source",
+                name: "Go 源码",
+                dataType: "string",
+                description:
+                  "可以写 package main 和 func main，也可以只写 main 里的语句。fmt.Println 显示在控制台。只用标准库。",
+                default: DEFAULT_GO_SOURCE,
+              },
+              {
+                path: "goPlay.theme",
+                name: "主题",
+                dataType: "string",
+                enum: ["dark", "light"],
+                default: "dark",
+                description: "代码编辑器和控制台的深浅色。",
+              },
+              {
+                path: "goPlay.showConsole",
+                name: "显示控制台",
+                dataType: "boolean",
+                default: true,
+              },
+              {
+                path: "goPlay.consolePlacement",
+                name: "控制台位置",
+                dataType: "string",
+                enum: ["bottom", "right"],
+                default: "bottom",
+                description: "bottom 在代码下侧，right 在代码右侧。",
+              },
+            ],
+            example: { goPlay: DEFAULT_GO_PLAY },
+          },
+          { key: "reqParams", description: "不查询数据源。", example: { queries: [] } },
+        ],
+        notes: [
+          "插件后端调用本机 go build。需要已安装 Go。",
+          "可以写 package main，也可以只写 main 里的语句。只写语句时会包进 func main，用到 fmt 时会补上 import。",
+          "fmt.Println 显示在控制台。",
+          "点运行或按 Ctrl+Enter 后才会执行。",
+          "编译超过 20 秒，或运行超过 15 秒，会中断。",
+        ],
+      },
+      render: (props) => React.createElement(GoPlayBlock, { sdk, ...props }),
+    }),
+  );
+
+  safeRegister("blockDisplay:go", () =>
+    sdk.contributions.registerBlockDisplayConfig({
+      id: "fat-it-interview.go.display",
+      blockType: "fat-it-interview.go",
+      render: () => React.createElement(GoPlayDisplay, { sdk }),
     }),
   );
 

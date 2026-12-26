@@ -1,6 +1,6 @@
 # fat-it-interview
 
-给 FatNotes 用的 IT 面试题库插件。题目和参考答案都在前端里，算法题可以逐步播放。Java 卡片启用插件后端，用本机 JDK 编译运行。
+给 FatNotes 用的 IT 面试题库插件。题目和参考答案都在前端里，算法题可以逐步播放。Java 和 Go 卡片启用插件后端，分别用本机 JDK 和 Go 编译运行。
 
 ## 题库
 
@@ -25,7 +25,7 @@
 - 活动栏「IT 面试」
 - 主侧边栏：分类和搜索
 - 工作台整页：总览和做题
-- 仪表盘卡片：「今日面试题」「算法演示」「React」「Vue」「JavaScript」「Python」「Java」，都在添加组件菜单的「IT 面试」分类里，不占用查询配置
+- 仪表盘卡片：「今日面试题」「算法演示」「React」「Vue」「JavaScript」「Python」「Java」「Go」，都在添加组件菜单的「IT 面试」分类里，不占用查询配置
 
 ## React 渲染
 
@@ -36,6 +36,10 @@
 ## Java
 
 添加组件时选「IT 面试 / Java」。布局和 Python 卡片一样：代码、控制台。可以写带 `main` 的完整类，也可以只写 `main` 里的语句。点运行（或 Ctrl+Enter）后，插件后端调用本机 `javac` 和 `java`。`System.out.println` 进控制台。需要本机已安装 JDK。
+
+## Go
+
+添加组件时选「IT 面试 / Go」。布局和 Java 卡片一样：代码、控制台。可以写 `package main` 和 `func main`，也可以只写 `main` 里的语句。点运行（或 Ctrl+Enter）后，插件后端调用本机 `go build`。`fmt.Println` 进控制台。需要本机已安装 Go，只用标准库。
 
 ## Vue 渲染
 
