@@ -1,6 +1,6 @@
 # fat-it-interview
 
-给 FatNotes 用的 IT 面试题库插件。题目和参考答案都在前端里，算法题可以逐步播放。不带 Python 后端。
+给 FatNotes 用的 IT 面试题库插件。题目和参考答案都在前端里，算法题可以逐步播放。Java 卡片启用插件后端，用本机 JDK 编译运行。
 
 ## 题库
 
@@ -25,13 +25,17 @@
 - 活动栏「IT 面试」
 - 主侧边栏：分类和搜索
 - 工作台整页：总览和做题
-- 仪表盘卡片：「今日面试题」「算法演示」「React 渲染」「Vue 渲染」，都在添加组件菜单的「IT 面试」分类里，不占用查询配置
+- 仪表盘卡片：「今日面试题」「算法演示」「React」「Vue」「JavaScript」「Python」「Java」，都在添加组件菜单的「IT 面试」分类里，不占用查询配置
 
 ## React 渲染
 
 添加组件时选「IT 面试 / React 渲染」。卡片分成代码、控制台、页面三块。写 `function App()` 或 `export default` 一个组件，点运行（或 Ctrl+Enter）后，页面块在沙箱 iframe 里渲染。`console.log` 进控制台。代码写在卡片自己的配置里，随画布保存。
 
 预览里自带 React 18，可以写 JSX、Hooks 和 TypeScript 类型，也可以 `import` lodash 和 antd。其它包不可用。沙箱不能读宿主页面。
+
+## Java
+
+添加组件时选「IT 面试 / Java」。布局和 Python 卡片一样：代码、控制台。可以写带 `main` 的完整类，也可以只写 `main` 里的语句。点运行（或 Ctrl+Enter）后，插件后端调用本机 `javac` 和 `java`。`System.out.println` 进控制台。需要本机已安装 JDK。
 
 ## Vue 渲染
 
